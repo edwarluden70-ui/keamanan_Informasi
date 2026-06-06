@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Praktikum: Parameter QoS Menggunakan Wireshark</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Cyber Dashboard Theme --- */
+        :root {
+            --primary-cyan: #00f2ff;
+            --deep-bg: #0a192f;
+            --card-bg: rgba(17, 34, 64, 0.9);
+            --text-main: #ccd6f6;
+            --neon-border: rgba(0, 242, 255, 0.3);
+            --secondary-color: #28a745; 
+            --accent-color: #ffc107;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #112240 0%, #0a192f 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        /* Dot Matrix Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 20px auto;
+            background: var(--card-bg);
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.1);
+            border-radius: 12px;
+            border: 1px solid var(--neon-border);
+            backdrop-filter: blur(10px);
+        }
+
+        header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--neon-border);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-cyan);
+            font-size: 2.2em;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+            margin: 10px 0;
+        }
+
+        h2 {
+            color: #8892b0;
+            font-size: 1.5em;
+            font-weight: 400;
+            margin-top: 0;
+        }
+        
+        /* Tombol Styling */
+        .button-group-side, .button-group-top {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .button-group-top {
+            justify-content: center;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8em;
+            letter-spacing: 1px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: transparent;
+            border-color: var(--primary-cyan);
+            color: var(--primary-cyan);
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-cyan);
+            color: var(--deep-bg);
+            box-shadow: 0 0 20px var(--primary-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* TATA LETAK DUA KOLOM */
+        .main-module-area {
+            display: flex;
+            gap: 30px;
+            min-height: 500px;
+        }
+        #sidebar {
+            flex: 0 0 320px;
+            padding-right: 20px;
+        }
+        #content-display {
+            flex: 1;
+            padding: 25px;
+            background-color: rgba(10, 25, 47, 0.5);
+            border: 1px solid var(--neon-border);
+            border-radius: 8px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* STYLING KOTAK SUB-MATERI (KOLOM KIRI) */
+        .module-item {
+            margin-bottom: 12px;
+            border: 1px solid var(--neon-border);
+            border-radius: 4px; 
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: rgba(17, 34, 64, 0.5);
+            padding: 15px;
+        }
+        .module-item:hover {
+            background-color: rgba(0, 242, 255, 0.05);
+            border-color: var(--primary-cyan);
+            transform: translateX(5px);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.1);
+        }
+        .module-item.active {
+            border-left: 5px solid var(--primary-cyan);
+            background-color: rgba(0, 242, 255, 0.1);
+            border-color: var(--primary-cyan);
+        }
+        .module-item-header {
+            display: flex;
+            align-items: center;
+            font-size: 1.05em;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+        }
+        .module-item-header i {
+            margin-right: 15px;
+            color: var(--primary-cyan);
+            font-size: 1.4em;
+            min-width: 25px;
+            text-align: center;
+            text-shadow: 0 0 5px var(--primary-cyan);
+        }
+
+        /* STYLING KONTEN (KOLOM KANAN) */
+        #content-display h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-cyan);
+            border-bottom: 1px solid var(--neon-border);
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 1.8em;
+            letter-spacing: 1px;
+        }
+        #content-display p, #content-display ul, #content-display ol {
+            line-height: 1.7;
+            color: var(--text-main);
+        }
+        
+        #content-display strong {
+            color: var(--primary-cyan);
+        }
+
+        #content-display ul li::marker, #content-display ol li::marker {
+            color: var(--primary-cyan);
+            font-weight: bold;
+        }
+
+        /* Menyembunyikan konten asli */
+        .module-content-hidden {
+            display: none;
+        }
+
+        /* Media Query untuk Responsif */
+        @media (max-width: 850px) {
+            .main-module-area { flex-direction: column; }
+            #sidebar { flex: none; padding-right: 0; }
+            .button-group-side { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="button-group-side">
+            <a href="https://www.youtube.com/watch?v=rlBs6HKfPfQ&t=462s" target="_blank" class="btn" style="border-color: var(--secondary-color); color: var(--secondary-color);">
+                <i class="fab fa-youtube"></i> Video Tutorial
+            </a>
+            <a href="https://drive.google.com/file/d/1YPjmbb2mt24lfOtVyxUjLqL55XxJuwgG/view?usp=sharing" target="_blank" class="btn" style="border-color: var(--accent-color); color: var(--accent-color);">
+                <i class="fas fa-file-alt"></i> Panduan Laporan
+            </a>
+        </div>
+        
+        <div class="button-group-top">
+            <a href="index_keamanan_informasi.html" class="btn btn-primary">
+                <i class="fas fa-home"></i> Kembali ke Web Utama
+            </a>
+        </div>
+
+        <header>
+            <h1>Modul Praktikum Jaringan Komputer</h1>
+            <h2>Mengukur Parameter QoS Menggunakan Wireshark</h2>
+        </header>
+
+        <div class="main-module-area">
+            
+            <div id="sidebar">
+                <p style="font-weight: bold; margin-bottom: 20px; color: var(--primary-cyan); font-family: 'Orbitron'; font-size: 0.9em;">Daftar Sub-Materi:</p>
+
+                <div class="module-item" data-id="tujuan" onclick="toggleContent('tujuan')">
+                    <div class="module-item-header">
+                        <i class="fas fa-table"></i> Tujuan Praktikum
+                    </div>
+                </div>
+
+                <div class="module-item" data-id="alat" onclick="toggleContent('alat')">
+                    <div class="module-item-header">
+                        <i class="fas fa-tasks"></i> Alat dan Bahan
+                    </div>
+                </div>
+
+                <div class="module-item" data-id="teori" onclick="toggleContent('teori')">
+                    <div class="module-item-header">
+                        <i class="fas fa-file-alt"></i> Dasar Teori
+                    </div>
+                </div>
+
+                <div class="module-item" data-id="langkah" onclick="toggleContent('langkah')">
+                    <div class="module-item-header">
+                        <i class="fas fa-list-ul"></i> Langkah Kerja
+                    </div>
+                </div>
+
+                <div class="module-item" data-id="analisis" onclick="toggleContent('analisis')">
+                    <div class="module-item-header">
+                        <i class="fas fa-chart-area"></i> Analisis dan Pembahasan
+                    </div>
+                </div>
+
+                <div class="module-item" data-id="laporan" onclick="toggleContent('laporan')">
+                    <div class="module-item-header">
+                        <i class="fas fa-file-invoice"></i> Pembuatan Laporan
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-display">
+                <h3>Selamat Datang di Modul Praktikum</h3>
+                <p>Silakan klik salah satu kotak sub-materi di sebelah kiri untuk menampilkan detail materinya di sini.</p>
+            </div>
+
+        </div>
+
+        <div class="module-content-hidden">
+            <div class="module-content" id="tujuan">
+                <p>Setelah melaksanakan praktikum ini, mahasiswa diharapkan mampu:</p>
+                <ul>
+                    <li>Memahami konsep dasar dari parameter. Quality of Service (QoS): Throughput, Packet Loss, Delay, dan Jitter.</li>
+                    <li>Menggunakan perangkat lunak Wireshark untuk menangkap paket data di jaringan.</li>
+                    <li>Melakukan analisis statistik paket yang ditangkap untuk mengukur nilai Throughput.</li>
+                    <li>Mengukur nilai Packet Loss, Delay (Latency), dan Jitter pada sesi komunikasi data tertentu.</li>
+                </ul>
+            </div>
+            
+            <div class="module-content" id="alat">
+                <ol>
+                    <li>Komputer/Laptop.</li>
+                    <li>Koneksi Jaringan Aktif.</li>
+                    <li>Perangkat Lunak Wireshark yang sudah terinstal.</li>
+                </ol>
+            </div>
+            
+            <div class="module-content" id="teori">
+                <p><strong>Quality of Service (QoS)</strong> adalah kemampuan jaringan untuk menyediakan layanan yang lebih baik pada trafik jaringan tertentu. Parameter utamanya adalah:</p>
+                <ul>
+                    <li>Throughput: Jumlah data yang berhasil ditransfer per satuan waktu (diukur dalam bps).</li>
+                    <li>Packet Loss: Persentase paket data yang gagal mencapai tujuan.</li>
+                    <li>Delay (Latency): Waktu yang dibutuhkan paket untuk bergerak dari sumber ke tujuan.</li>
+                    <li>Jitter: Variasi dari nilai Delay (keterlambatan).</li>
+                </ul>
+                <p>Wireshark adalah network protocol analyzer yang digunakan untuk menangkap dan menganalisis paket data secara real-time.</p>
+            </div>
+            
+            <div class="module-content" id="langkah">
+                <ol>
+                    <li>Pastikan Wireshark sudah terinstal dan berjalan, lalu pilih antarmuka jaringan yang aktif.</li>
+                    <li>Mulai proses Capture paket di Wireshark.</li>
+                    <li>Lakukan aktivitas jaringan yang akan diukur (misalnya: transfer file besar atau menjalankan **Iperf**).</li>
+                    <li>Hentikan capture dan lakukan filter paket yang relevan (misalnya: filter IP atau protokol).</li>
+                    <li>Gunakan fitur Statistics > Throughput di Wireshark untuk mendapatkan data Throughput.</li>
+                    <li>Analisis kolom Time dan Sequence Number untuk menghitung Packet Loss, Delay, dan Jitter.</li>
+                </ol>
+            </div>
+            
+            <div class="module-content" id="analisis">
+                <p>Pada tahap ini, bandingkan hasil perhitungan manual/statistik dari Wireshark dengan standar QoS yang berlaku.</p>
+                <ul>
+                    <li>Jelaskan hubungan antara Delay dan Jitter.</li>
+                    <li>Diskusikan faktor-faktor yang mungkin mempengaruhi nilai Throughput yang Anda peroleh.</li>
+                    <li>Sertakan tangkapan layar (screenshot) dari hasil analisis Wireshark Anda.</li>
+                </ul>
+                <p style="font-style: italic;"> <b> (hasil analisis ini dicantumkan di pembuatan laporan di no 6) </b> Sangat dianjurkan membuat tabel data hasil pengujian untuk memudahkan perbandingan dan analisis.</p>
+            </div>
+            
+            <div class="module-content" id="laporan">
+                <p>Mahasiswa wajib membuat laporan yang berisi :</p>
+                <ol>
+                    <li>Cover</li>
+                    <li>Tujuan dan Dasar Teori</li>
+                    <li>Alat dan Bahan</li>
+                    <li>Capture (screenshoot) Hasil Praktikum</li>
+                    <li>Membuat Tabel Data (Throughput, Packet Loss dan Jitter) dari Wireshark</li>
+                    <li>Analisis dan Pembahasan (Mengacu pada hasil data)</li>
+                    <li>Kesimpulan dan Saran</li>
+                </ol>
+                <p>Ikuti panduan penulisan laporan yang telah disediakan. (Lihat tombol "Panduan Laporan" di atas).</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleContent(id) {
+            // 1. Dapatkan Judul dan Konten dari div tersembunyi
+            var moduleItem = document.querySelector(`.module-item[data-id="${id}"]`);
+            var titleText = moduleItem.querySelector('.module-item-header').innerText.trim();
+            var rawContent = document.getElementById(id).innerHTML; 
+
+            var displayArea = document.getElementById('content-display');
+
+            // 2. Update konten di kolom kanan dengan animasi reset
+            displayArea.style.opacity = 0;
+            setTimeout(() => {
+                displayArea.innerHTML = `<h3>${titleText}</h3>${rawContent}`;
+                displayArea.style.opacity = 1;
+            }, 100);
+
+            // 3. Update kelas 'active' di kolom kiri (sidebar)
+            var allModules = document.querySelectorAll('.module-item');
+            allModules.forEach(item => item.classList.remove('active'));
+            moduleItem.classList.add('active');
+        }
+
+        // Inisialisasi: Tampilkan konten pertama ('Tujuan Praktikum') saat halaman dimuat
+        window.onload = function() {
+            toggleContent('tujuan');
+        };
+    </script>
+
+</body>
+</html>

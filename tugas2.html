@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 2: Teknologi Pengamanan Jaringan 🌐</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        /* --- Cyber Dashboard Theme Implementation --- */
+        :root {
+            --primary-cyan: #00f2ff;
+            --deep-bg: #0a192f;
+            --card-bg: rgba(17, 34, 64, 0.9);
+            --text-main: #ccd6f6;
+            --neon-border: rgba(0, 242, 255, 0.3);
+            --success-neon: #28a745;
+            --error-neon: #ff4d4d;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #112240 0%, #0a192f 100%);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Dot Matrix Background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        /* Header & Dashboard Button */
+        header {
+            background-color: rgba(2, 12, 27, 0.8);
+            border-bottom: 1px solid var(--neon-border);
+            padding: 40px 0 20px 0;
+            text-align: center;
+            position: relative;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2em;
+            color: var(--primary-cyan);
+            margin: 0;
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.4);
+        }
+        
+        header p {
+            color: #8892b0;
+            margin-top: 5px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            font-size: 0.9em;
+        }
+
+        .dashboard-button {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            background-color: transparent;
+            color: var(--primary-cyan);
+            padding: 8px 20px;
+            border-radius: 25px;
+            border: 1px solid var(--primary-cyan);
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.85em;
+            font-family: 'Orbitron', sans-serif;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .dashboard-button:hover {
+            background-color: var(--primary-cyan);
+            color: var(--deep-bg);
+            box-shadow: 0 0 15px var(--primary-cyan);
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        /* Deadline Notice */
+        .deadline-notice {
+            background-color: rgba(255, 77, 77, 0.1);
+            color: var(--error-neon);
+            padding: 15px;
+            text-align: center;
+            font-weight: 700;
+            border: 1px solid var(--error-neon);
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-family: 'Orbitron', sans-serif;
+            box-shadow: 0 0 10px rgba(255, 77, 77, 0.2);
+        }
+
+        /* Section Styling */
+        .task-section {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid var(--neon-border);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Form Data Mahasiswa */
+        .data-form {
+            background-color: rgba(10, 25, 47, 0.6);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 35px;
+            border: 1px solid var(--neon-border);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 30px;
+        }
+
+        .form-group label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-cyan);
+        }
+
+        .form-group input {
+            background: var(--deep-bg);
+            border: 1px solid var(--neon-border);
+            border-radius: 5px;
+            padding: 10px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
+        }
+
+        /* Questions Styling */
+        .question-item {
+            margin-top: 25px;
+            padding: 20px;
+            border-left: 4px solid var(--primary-cyan);
+            background-color: rgba(2, 12, 27, 0.4);
+            border-radius: 5px;
+            border-right: 1px solid rgba(0, 242, 255, 0.1);
+            border-top: 1px solid rgba(0, 242, 255, 0.1);
+            border-bottom: 1px solid rgba(0, 242, 255, 0.1);
+        }
+
+        .question-item label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--primary-cyan);
+            line-height: 1.6;
+        }
+
+        .question-item textarea {
+            width: 100%;
+            background: var(--deep-bg);
+            color: var(--text-main);
+            padding: 12px;
+            border: 1px solid var(--neon-border);
+            border-radius: 5px;
+            box-sizing: border-box;
+            resize: vertical;
+            min-height: 120px;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.3s;
+        }
+
+        .question-item textarea:focus {
+            outline: none;
+            border-color: var(--primary-cyan);
+            background: rgba(10, 25, 47, 0.8);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .action-buttons button, .action-buttons a {
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-download {
+            background-color: transparent;
+            color: var(--primary-cyan);
+            border: 1px solid var(--primary-cyan);
+        }
+
+        .btn-download:hover {
+            background-color: var(--primary-cyan);
+            color: var(--deep-bg);
+            box-shadow: 0 0 20px var(--primary-cyan);
+            transform: translateY(-3px);
+        }
+        
+        .btn-submit {
+            background-color: transparent;
+            color: var(--success-neon);
+            border: 1px solid var(--success-neon);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--success-neon);
+            color: white;
+            box-shadow: 0 0 20px var(--success-neon);
+            transform: translateY(-3px);
+        }
+
+        /* Utils */
+        @media (max-width: 600px) {
+            .data-form { grid-template-columns: 1fr; }
+            .action-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index_keamanan_informasi.html" class="dashboard-button" title="Kembali ke Halaman Utama">
+            <i class="fas fa-arrow-circle-left me-2"></i> Kembali ke Web Utama
+        </a>
+        <div style="height: 10px;"></div>
+        <h1>TUGAS 2</h1>
+        <p>Teknologi Pengamanan Jaringan (10 Pertanyaan)</p>
+    </header>
+
+    <div class="container">
+        <div class="deadline-notice">
+            <i class="fas fa-clock me-2"></i>
+            Batas Pengumpulan Tugas: **Sesuai Arahan Dosen Pengampuh**
+            <i class="fas fa-exclamation-triangle ms-2"></i>
+        </div>
+
+        <section class="task-section">
+            <p style="color: #8892b0; margin-bottom: 25px;">Isi data diri Anda di bawah, kemudian jawablah pertanyaan dengan lengkap. Anda dapat mengunduh ringkasan jawaban dan data diri Anda sebagai PDF.</p>
+
+            <div class="data-form" id="student-data-form">
+                <div class="form-group">
+                    <label for="nama">Nama Mahasiswa:</label>
+                    <input type="text" id="nama" name="nama" required placeholder="Nama lengkap Anda">
+                </div>
+                <div class="form-group">
+                    <label for="nim">NIM:</label>
+                    <input type="text" id="nim" name="nim" required placeholder="Contoh: 2022001001">
+                </div>
+                <div class="form-group">
+                    <label for="jurusan">Jurusan:</label>
+                    <input type="text" id="jurusan" name="jurusan" required placeholder="Contoh: Teknik Komputer">
+                </div>
+                <div class="form-group">
+                    <label for="tanggal">Tanggal Mengerjakan Tugas:</label>
+                    <input type="date" id="tanggal" name="tanggal" required>
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label for="dosen">Nama Dosen Pengampu:</label>
+                    <input type="text" id="dosen" name="dosen" required placeholder="Contoh: Prof. Dr. Andi Permana, M.T.">
+                </div>
+            </div>
+            
+            <h2 style="color: var(--primary-cyan); border-bottom: 1px solid var(--neon-border); padding-bottom: 15px; font-size: 1.5em; font-family: 'Orbitron';">Daftar Pertanyaan Tugas</h2>
+            
+            <form id="quiz-form">
+                <div class="question-item">
+                    <label for="q1">1. Jelaskan apa yang dimaksud dengan Firewall. Sebutkan jenis-jenis firewall dan jelaskan fungsi utamanya dalam pengamanan jaringan?</label>
+                    <textarea id="q1" name="q1" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q2">2. Apa fungsi dari Intrusion Detection System (IDS) dan Intrusion Prevention System (IPS)?</label>
+                    <textarea id="q2" name="q2" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q3">3. Jelaskan mengapa Virtual Private Network (VPN) sangat penting dalam pengamanan jaringan dan sebutkan dua protokol enkripsi yang umum digunakan dalam VPN.</label>
+                    <textarea id="q3" name="q3" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q4">4. Apa yang dimaksud dengan Keamanan Layer OSI? </label>
+                    <textarea id="q4" name="q4" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q5">5. Jelaskan konsep Authentication, Authorization, dan Accounting (AAA) dalam pengamanan akses jaringan.</label>
+                    <textarea id="q5" name="q5" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+                
+                <div class="question-item">
+                    <label for="q6">6. Apa tujuan dari Network Access Control (NAC)?</label>
+                    <textarea id="q6" name="q6" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q7">7. Jelaskan perbedaan **Enkripsi Simetris** dan **Enkripsi Asimetris** dalam konteks pengamanan data jaringan.</label>
+                    <textarea id="q7" name="q7" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q8">8. Apa yang dimaksud dengan **Manajemen Patch (Patch Management)?</label>
+                    <textarea id="q8" name="q8" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q9">9. Jelaskan salah satu jenis serangan jaringan komunikasi yang pernah anda alami dan jelaskan bagaimana cara menanganinya?.</label>
+                    <textarea id="q9" name="q9" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q10">10. Apa peran Segmentasi Jaringan (Network Segmentation) dan berikan contoh penerapannya menggunakan teknik Subnetting?</label>
+                    <textarea id="q10" name="q10" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+            </form>
+
+            <div class="action-buttons">
+                <button class="btn-download" onclick="generatePDF()">
+                    <i class="fas fa-file-pdf me-2"></i> Unduh Jawaban (PDF)
+                </button>
+
+                <a href="https://drive.google.com/drive/folders/1gFKxc2Jx16N8FGlxpj_hduPhi6xgCtwK?usp=sharing" class="btn-submit" target="_blank">
+                    <i class="fas fa-upload me-2"></i> Ke Link Pengumpulan
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const { jsPDF } = window.jspdf;
+
+        window.onload = function() {
+            document.querySelector('.container').style.opacity = '1';
+            document.getElementById('tanggal').valueAsDate = new Date();
+        };
+
+        async function generatePDF() {
+            const data = {
+                nama: document.getElementById('nama').value || "Belum diisi",
+                nim: document.getElementById('nim').value || "Belum diisi",
+                jurusan: document.getElementById('jurusan').value || "Belum diisi",
+                tanggal: document.getElementById('tanggal').value || "Belum diisi",
+                dosen: document.getElementById('dosen').value || "Belum diisi",
+            };
+
+            const form = document.getElementById('quiz-form');
+            const questions = form.querySelectorAll('.question-item');
+            
+            const doc = new jsPDF();
+            let yPos = 20;
+            const margin = 15;
+            const pageWidth = doc.internal.pageSize.width;
+
+            doc.setFontSize(18);
+            doc.setTextColor(31, 40, 51);
+            doc.text("TUGAS 2: Teknologi Pengamanan Jaringan", pageWidth / 2, yPos, { align: 'center' });
+            yPos += 10;
+            
+            doc.line(margin, yPos, pageWidth - margin, yPos);
+            yPos += 10;
+
+            doc.setFontSize(12);
+            doc.setTextColor(27, 85, 45); 
+            doc.text("DATA MAHASISWA:", margin, yPos);
+            yPos += 7;
+
+            doc.setFontSize(10);
+            doc.setTextColor(51, 51, 51); 
+            
+            const studentInfo = [
+                `Nama Mahasiswa: ${data.nama}`,
+                `NIM: ${data.nim}`,
+                `Jurusan: ${data.jurusan}`,
+                `Dosen Pengampu: ${data.dosen}`,
+                `Tanggal Mengerjakan: ${new Date(data.tanggal).toLocaleDateString('id-ID')}`,
+            ];
+
+            studentInfo.forEach(line => {
+                doc.text(line, margin + 5, yPos);
+                yPos += 5;
+            });
+
+            yPos += 5;
+            doc.line(margin, yPos, pageWidth - margin, yPos);
+            yPos += 10;
+
+            doc.setFontSize(12);
+            doc.setTextColor(31, 40, 51);
+            doc.text("JAWABAN TUGAS:", margin, yPos);
+            yPos += 7;
+            
+            doc.setFontSize(11);
+
+            for (let i = 0; i < questions.length; i++) {
+                const qItem = questions[i];
+                const label = qItem.querySelector('label').innerText;
+                const answer = qItem.querySelector('textarea').value || "Tidak ada jawaban yang diisi.";
+                
+                doc.setFont(undefined, 'bold');
+                let qText = `[P${i + 1}] ${label}`;
+                let qLines = doc.splitTextToSize(qText, pageWidth - (2 * margin));
+                
+                if (yPos + qLines.length * 4.5 + 5 > doc.internal.pageSize.height - 20) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+                
+                doc.text(qLines, margin, yPos);
+                yPos += qLines.length * 4.5; 
+                yPos += 2;
+                
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(51, 51, 51); 
+                let aText = `Jawaban: ${answer}`;
+                let aLines = doc.splitTextToSize(aText, pageWidth - (2 * margin) - 5);
+                
+                if (yPos + aLines.length * 4.5 + 5 > doc.internal.pageSize.height - 20) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+                
+                doc.text(aLines, margin + 5, yPos);
+                yPos += aLines.length * 4.5;
+                yPos += 6;
+            }
+
+            doc.save(`Tugas2_Pengamanan_Jaringan_${data.nim}.pdf`);
+            alert("File PDF Ringkasan Tugas dan Jawaban berhasil diunduh! Silakan cek folder Downloads Anda.");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Keamanan Informasi - Politeknik Saint Paul</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-cyan: #00f2ff;
+            --deep-blue: #0a192f;
+            --neon-blue: #0077ff;
+            --accent-yellow: #f1c40f;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Latar Belakang dengan Animasi Gradien */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #112240 0%, #0a192f 100%);
+            color: #e6f1ff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Efek Overlay Dot Matrix */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Header Styling - Informasi tetap dipertahankan */
+        header {
+            position: relative;
+            z-index: 10;
+            padding: 50px 20px;
+            text-align: center;
+            background: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 3px solid var(--primary-cyan);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--primary-cyan);
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.6);
+        }
+
+        header .info { 
+            font-size: 1.3rem; 
+            color: #8892b0; 
+            margin: 10px 0 5px; 
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header .creator { 
+            color: var(--accent-yellow); 
+            font-weight: bold; 
+            margin-top: 15px; 
+            font-size: 1rem; 
+            letter-spacing: 1px;
+            background: rgba(241, 196, 15, 0.1);
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 20px;
+            border: 1px border var(--accent-yellow);
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+
+        /* Menu Utama - Bentuk Lensa Cyber */
+        .feature-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            border-radius: 50%;
+            width: 210px;
+            height: 210px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(8px);
+            box-shadow: inset 0 0 20px rgba(0, 242, 255, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: scale(1.15) translateY(-10px);
+            background: rgba(0, 242, 255, 0.1);
+            border: 2px solid var(--primary-cyan);
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.5), inset 0 0 25px rgba(0, 242, 255, 0.2);
+        }
+
+        .feature-card .icon {
+            font-size: 3.8rem;
+            margin-bottom: 5px;
+            transition: transform 0.5s;
+        }
+
+        .feature-card:hover .icon {
+            transform: scale(1.2);
+        }
+
+        .feature-card span {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            color: var(--primary-cyan);
+        }
+
+        /* Panel Konten - Efek Glassmorphism */
+        .sub-content {
+            background: rgba(17, 34, 64, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            animation: fadeInCyber 0.6s ease-out;
+        }
+
+        @keyframes fadeInCyber {
+            from { opacity: 0; transform: translateY(40px); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        .sub-content h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-cyan);
+            border-left: 5px solid var(--primary-cyan);
+            padding-left: 15px;
+            margin-bottom: 35px;
+            letter-spacing: 2px;
+        }
+
+        .sub-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .sub-list li {
+            background: rgba(2, 12, 27, 0.6);
+            border: 1px solid rgba(136, 146, 176, 0.2);
+            padding: 25px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .sub-list li:hover {
+            border-color: var(--primary-cyan);
+            background: rgba(0, 242, 255, 0.05);
+            transform: translateX(15px);
+            box-shadow: -5px 0 15px rgba(0, 242, 255, 0.3);
+        }
+
+        .sub-item-link {
+            text-decoration: none;
+            color: #ccd6f6;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+        }
+
+        .sub-icon { margin-right: 15px; font-size: 1.4rem; color: var(--primary-cyan); }
+
+        /* Tombol Aksi */
+        .action-buttons { display: flex; gap: 10px; margin-top: 20px; }
+        
+        .action-buttons a {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-module { background: rgba(52, 152, 219, 0.1); color: #3498db; border: 1px solid #3498db; }
+        .btn-module:hover { background: #3498db; color: white; box-shadow: 0 0 15px #3498db; }
+
+        .btn-youtube { background: rgba(231, 76, 60, 0.1); color: #e74c3c; border: 1px solid #e74c3c; }
+        .btn-youtube:hover { background: #e74c3c; color: white; box-shadow: 0 0 15px #e74c3c; }
+
+        .btn-submit { background: rgba(46, 204, 113, 0.1); color: #2ecc71; border: 1px solid #2ecc71; }
+        .btn-submit:hover { background: #2ecc71; color: white; box-shadow: 0 0 15px #2ecc71; }
+
+        /* Jadwal Kuliah Section */
+        .schedule-button {
+            background: none;
+            border: 2px solid var(--accent-yellow);
+            color: var(--accent-yellow);
+            padding: 15px 40px;
+            font-family: 'Orbitron', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.4s;
+            margin: 50px auto;
+            display: block;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .schedule-button:hover {
+            background: var(--accent-yellow);
+            color: var(--deep-blue);
+            box-shadow: 0 0 30px rgba(241, 196, 15, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #ccd6f6;
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .schedule-table th {
+            background: var(--primary-cyan);
+            color: var(--deep-blue);
+            padding: 15px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .schedule-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🔐 DASHBOARD KEAMANAN INFORMASI</h1>
+        <p class="info">Politeknik Saint Paul Sorong</p>
+        <p class="creator">Dosen Pengampu: **Edwar Luden, S.Pd., M.Pd.**</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="feature-grid">
+            <a href="javascript:showContent('materi')" class="feature-card">
+                <div class="icon">📖</div>
+                <span>MATERI</span>
+            </a>
+            <a href="javascript:showContent('latihan')" class="feature-card">
+                <div class="icon">🎯</div>
+                <span>TUGAS</span>
+            </a>
+            <a href="javascript:showContent('modul')" class="feature-card">
+                <div class="icon">🧪</div>
+                <span>PRAKTIKUM</span>
+            </a>
+            <a href="javascript:showContent('laporan')" class="feature-card">
+                <div class="icon">📜</div>
+                <span>FORMAT</span>
+            </a>
+        </div>
+
+        <div id="materi" class="sub-content hidden">
+            <h2>📖 Materi Kuliah Utama</h2>
+            <ul class="sub-list">
+                <li><a href="Dasar.html" class="sub-item-link"><span class="sub-icon">💡</span>1. Konsep Dasar Keamanan & CIA Triad</a></li>
+                <li><a href="Teknologi_pengamanan.html" class="sub-item-link"><span class="sub-icon">📈</span>2. Teknologi Pengamanan</a></li>
+                <li><a href="Manajemen_Keamanan.html" class="sub-item-link"><span class="sub-icon">🔒</span>3. Manajemen Keamanan Informasi</a></li>
+                <li><a href="keamanan_cloud_computing.html" class="sub-item-link"><span class="sub-icon">🌐</span>4. Keamanan Cloud Computing</a></li>
+                <li><a href="Ancaman_malware.html" class="sub-item-link"><span class="sub-icon">🦠</span>5. Ancaman Malware & Social Engineering</a></li>
+                <li><a href="Keamanan_caplikasiweb.html" class="sub-item-link"><span class="sub-icon">💻</span>6. Keamanan Aplikasi Web (OWASP)</a></li>
+                <li><a href="keamanan_sistem_operasi.html" class="sub-item-link"><span class="sub-icon">⚙️</span>7. Keamanan Sistem Operasi</a></li>
+                <li><a href="https://vida.id/id/blog/digital-forensik" target="_blank" class="sub-item-link"><span class="sub-icon">🔍</span>8. Digital Forensik</a></li>
+                <li><a href="https://digitalcitizenship.id/regulasi/peraturan-keamanan-digital" target="_blank" class="sub-item-link"><span class="sub-icon">⚖️</span>9. Regulasi & Etika Digital</a></li>
+            </ul>
+        </div>
+
+        <div id="latihan" class="sub-content hidden">
+            <h2>🎯 Tugas dan Latihan</h2>
+            <ul class="sub-list">
+                <li><a href="tugas1.html" class="sub-item-link"><span class="sub-icon">1️⃣</span>Tugas 1: Konsep Dasar</a></li>
+                <li><a href="tugas2.html" class="sub-item-link"><span class="sub-icon">2️⃣</span>Tugas 2: Keamanan Jaringan</a></li>
+                <li><a href="tugas3.html" class="sub-item-link"><span class="sub-icon">3️⃣</span>Tugas 3: Manajemen Keamanan</a></li>
+                <li><a href="tugas4.html" class="sub-item-link"><span class="sub-icon">4️⃣</span>Tugas 4: Keamanan Cloud</a></li>
+                <li><a href="tugas5.html" class="sub-item-link"><span class="sub-icon">5️⃣</span>Tugas 5: Analisis Jurnal</a></li>
+            </ul>
+        </div>
+
+        <div id="modul" class="sub-content hidden">
+            <h2>🧪 Modul Praktikum</h2>
+            <ul class="sub-list">
+                <li>
+                    <span class="sub-item-link"><span class="sub-icon">🔌</span>Modul 1: Analisis Jaringan (Wireshark)</span>
+                    <div class="action-buttons">
+                        <a href="Praktikum1.html" class="btn-module">Modul</a>
+                        <a href="https://www.youtube.com/watch?v=vAO9mn32sM4" target="_blank" class="btn-youtube">Video</a>
+                        <a href="https://drive.google.com/drive/folders/12_SVqkKTQZ_3iKBX-7fUazxIfUZ0G2vi?usp=sharing" target="_blank" class="btn-submit">Kirim</a>
+                    </div>
+                </li>
+                <li>
+                    <span class="sub-item-link"><span class="sub-icon">🔑</span>Modul 2: Parameter QoS (Throughput)</span>
+                    <div class="action-buttons">
+                        <a href="Praktikum2.html" class="btn-module">Modul</a>
+                        <a href="https://www.youtube.com/watch?v=rlBs6HKfPfQ&t=462s" target="_blank" class="btn-youtube">Video</a>
+                        <a href="https://drive.google.com/drive/folders/16zSjXO9s22i3zZMj9HYGrhgLmybESF6A?usp=sharing" target="_blank" class="btn-submit">Kirim</a>
+                    </div>
+                </li>
+                <li>
+                    <span class="sub-item-link"><span class="sub-icon">🛡️</span>Modul 3: Cisco Security Part 1</span>
+                    <div class="action-buttons">
+                        <a href="Praktikum3.html" class="btn-module">Modul</a>
+                        <a href="https://www.youtube.com/watch?v=OqTeQUwO-ag" target="_blank" class="btn-youtube">Video</a>
+                        <a href="https://drive.google.com/drive/folders/1OxSfZCGO78-1ud7Wb5Rh7o-MEd3P6H_i?usp=sharing" target="_blank" class="btn-submit">Kirim</a>
+                    </div>
+                </li>
+                <li>
+                    <span class="sub-item-link"><span class="sub-icon">⚠️</span>Modul 4: SImplementasi Keamanan Jaringan dengan Cisco 2</span>
+                    <div class="action-buttons">
+                        <a href="Praktikum4.html" class="btn-module">Modul</a>
+                        <a href="hhttps://www.youtube.com/watch?v=OqTeQUwO-ag" target="_blank" class="btn-youtube">Video</a>
+                        <a href="https://drive.google.com/drive/folders/1GRO22eE9BsMDOHNK0i5Q3K2r6VcGDCBK?usp=sharing" target="_blank" class="btn-submit">Kirim</a>
+                    </div>
+                </li>
+                <li>
+                      <span class="sub-item-link"><span class="sub-icon">⚠️</span>Modul 5: Praktikum Web Phissing</span>
+                    <div class="action-buttons">
+                        <a href="Praktikum5.html" class="btn-module">Modul</a>
+                        <a href="hhttps://www.youtube.com/watch?v=OqTeQUwO-ag" target="_blank" class="btn-youtube">Video</a>
+                        <a href="https://bit.ly/4aenWcS" target="_blank" class="btn-submit">Kirim</a>
+                    </div>
+                </li>
+                
+        
+            </ul>
+        </div>
+
+        <div id="laporan" class="sub-content hidden">
+            <h2>📜 Format & Panduan Laporan</h2>
+            <ul class="sub-list">
+                <li><a href="https://drive.google.com/file/d/1YPjmbb2mt24lfOtVyxUjLqL55XxJuwgG/view?usp=sharing" target="_blank" class="sub-item-link"><span class="sub-icon">🖋️</span>Template Laporan Praktikum (DOCX)</a></li>
+                <li><a href="https://drive.google.com/file/d/1YPjmbb2mt24lfOtVyxUjLqL55XxJuwgG/view?usp=sharing" target="_blank" class="sub-item-link"><span class="sub-icon">📚</span>Panduan Penulisan Akhir</a></li>
+            </ul>
+        </div>
+
+        <button class="schedule-button" onclick="toggleSchedule()">
+            LIHAT JADWAL KULIAH 📅
+        </button>
+
+        <div id="schedule" class="sub-content hidden">
+            <h3 style="text-align: center; color: var(--primary-cyan);">Jadwal Kuliah (Semester Ganjil 2024/2025)</h3>
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Hari</th>
+                        <th>Waktu</th>
+                        <th>Ruangan</th>
+                        <th>Keterangan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>**Sabtu**</td>
+                        <td>09:00 - 10:30 WIT</td>
+                        <td>Lab. Komputer 3</td>
+                        <td>Teori dan Diskusi</td>
+                    </tr>
+                    <tr>
+                        <td>**Sabtu**</td>
+                        <td>13:00 - 15:30 WIT</td>
+                        <td>Lab. Jaringan</td>
+                        <td>Praktikum Modul</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        function showContent(sectionId) {
+            document.querySelectorAll('.sub-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.remove('hidden');
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            document.getElementById('schedule').classList.add('hidden');
+        }
+
+        function toggleSchedule() {
+            const schedule = document.getElementById('schedule');
+            schedule.classList.toggle('hidden');
+            if(!schedule.classList.contains('hidden')) {
+                schedule.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>

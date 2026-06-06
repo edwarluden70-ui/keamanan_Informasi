@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi: Keamanan Sistem Operasi (Revisi)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- Cyber Dashboard Theme --- */
+        :root {
+            --primary-cyan: #00f2ff;
+            --deep-bg: #0a192f;
+            --card-bg: rgba(17, 34, 64, 0.9);
+            --text-main: #ccd6f6;
+            --neon-border: rgba(0, 242, 255, 0.3);
+            --accent-blue: #3498db;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+            overflow-x: hidden;
+            background: radial-gradient(circle at center, #112240 0%, #0a192f 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Dot Matrix Background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        /* --- Tombol Kembali --- */
+        .top-controls {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 25px 0 10px 0;
+            z-index: 200;
+        }
+
+        .dashboard-button {
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--primary-cyan);
+            text-decoration: none;
+            border-radius: 5px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            border: 1px solid var(--primary-cyan);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8em;
+        }
+
+        .dashboard-button:hover {
+            background: var(--primary-cyan);
+            color: var(--deep-bg);
+            box-shadow: 0 0 15px var(--primary-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* --- Header Utama --- */
+        .header {
+            width: 100%;
+            padding: 40px 0;
+            text-align: center;
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--neon-border);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8em;
+            margin: 0;
+            color: var(--primary-cyan);
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+        }
+
+        .header p {
+            color: #8892b0;
+            margin-top: 10px;
+        }
+        
+        /* --- Navigasi Kotak --- */
+        .main-content {
+            width: 90%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 20px 0;
+        }
+
+        .sub-bab-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--neon-border);
+            width: 250px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+
+        .sub-bab-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 242, 255, 0.2);
+            border-color: var(--primary-cyan);
+            background: rgba(17, 34, 64, 1);
+        }
+        
+        .sub-bab-card .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+            filter: drop-shadow(0 0 5px var(--primary-cyan));
+        }
+
+        .sub-bab-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            margin-top: 0;
+            color: #fff;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+        }
+
+        /* --- Bagian Materi --- */
+        .materi-section {
+            width: 90%;
+            max-width: 1000px;
+            background-color: var(--card-bg);
+            padding: 40px;
+            margin-top: 40px;
+            margin-bottom: 50px;
+            border-radius: 12px;
+            border: 1px solid var(--neon-border);
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        .materi-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-cyan);
+            border-bottom: 2px solid var(--primary-cyan);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+        }
+        
+        .materi-section p, .materi-section ul {
+            line-height: 1.8;
+            font-size: 1.05em;
+            color: var(--text-main);
+        }
+        
+        .materi-section ul li strong {
+            color: var(--primary-cyan);
+        }
+
+        code {
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--primary-cyan);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8em; }
+            .sub-bab-card { width: 100%; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="top-controls">
+        <a href="index_keamanan_informasi.html" class="dashboard-button">
+            &larr; Kembali ke Dashboard Utama
+        </a>
+    </div>
+
+    <div class="header">
+        <h1>Keamanan Sistem Operasi</h1>
+        <p>Pilih sub-bab di bawah untuk memulai pembahasan.</p>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="sub-bab-card" onclick="tampilkanMateri('komponen')">
+            <span class="icon">🧱</span>
+            <h3>Komponen Keamanan OS</h3>
+        </div>
+        
+        <div class="sub-bab-card" onclick="tampilkanMateri('ancaman')">
+            <span class="icon">🚨</span>
+            <h3>Ancaman Keamanan OS</h3>
+        </div>
+        
+        <div class="sub-bab-card" onclick="tampilkanMateri('tools')">
+            <span class="icon">🛠️</span>
+            <h3>Tools Keamanan OS</h3>
+        </div>
+        
+        <div class="sub-bab-card" onclick="tampilkanMateri('kasus')">
+            <span class="icon">🔍</span>
+            <h3>Contoh Kasus Serangan</h3>
+        </div>
+        
+        <div class="sub-bab-card" onclick="tampilkanMateri('linux')">
+            <span class="icon">🐧</span>
+            <h3>Keamanan OS Linux</h3>
+        </div>
+        
+        <div class="sub-bab-card" onclick="tampilkanMateri('windows')">
+            <span class="icon">🪟</span>
+            <h3>Keamanan OS Windows</h3>
+        </div>
+        
+    </div>
+
+    <div id="materi-komponen" class="materi-section">
+        <h2>🧱 Komponen Keamanan Sistem Operasi</h2>
+        <p>Komponen-komponen ini berfungsi sebagai fondasi untuk melindungi sumber daya sistem dan memastikan integritas serta ketersediaan data.</p>
+        <ul>
+            <li><strong>Mekanisme Autentikasi dan Otorisasi:</strong> Memverifikasi identitas pengguna (*password*, biometrik) dan menentukan hak akses mereka (Access Control List/ACL).</li>
+            <li><strong>Audit dan Pencatatan (*Logging*):</strong> Mencatat semua aktivitas penting pada sistem. Log ini penting untuk mendeteksi anomali dan menganalisis serangan.</li>
+            <li><strong>Pengendalian Akses:</strong> Kebijakan yang membatasi bagaimana pengguna atau program dapat mengakses atau memodifikasi file, memori, atau perangkat lain (DAC, MAC).</li>
+            <li><strong>Proteksi Memori:</strong> Mekanisme yang memastikan suatu proses tidak dapat mengakses area memori proses lain atau kernel sistem operasi.</li>
+        </ul>
+    </div>
+
+    <div id="materi-ancaman" class="materi-section">
+        <h2>🚨 Ancaman Keamanan Sistem Operasi</h2>
+        <p>Ancaman terhadap Sistem Operasi sangat beragam, mulai dari kehilangan data hingga pengambilalihan kendali penuh sistem.</p>
+        <ul>
+            <li><strong>Malware (Virus, Worms, Trojans):</strong> Perangkat lunak berbahaya yang dirancang untuk mengganggu operasi sistem, mencuri data, atau mendapatkan akses tidak sah.</li>
+            <li><strong>Serangan Privileges Escalation:</strong> Upaya untuk mendapatkan hak akses yang lebih tinggi daripada yang seharusnya dimiliki (misalnya dari pengguna biasa menjadi administrator/root).</li>
+            <li><strong>Buffer Overflow:</strong> Celah di mana program menulis data di luar batas *buffer* memori, memungkinkan penyerang mengeksekusi kode berbahaya.</li>
+            <li><strong>Misconfiguration (Kesalahan Konfigurasi):</strong> Pengaturan keamanan *default* yang lemah atau kesalahan administrator dalam mengkonfigurasi layanan.</li>
+        </ul>
+    </div>
+    
+    <div id="materi-tools" class="materi-section">
+        <h2>🛠️ Tools Keamanan Sistem Operasi</h2>
+        <p>Berbagai alat digunakan oleh profesional keamanan untuk mengaudit, memonitor, dan meningkatkan postur keamanan Sistem Operasi.</p>
+        <ul>
+            <li><strong>Nmap (*Network Mapper*):</strong> Digunakan untuk penemuan jaringan dan *port scanning* guna mengidentifikasi *host* aktif dan layanan yang berjalan pada Sistem Operasi target.</li>
+            <li><strong>Wireshark:</strong> Alat *network protocol analyzer* yang memungkinkan penangkapan dan analisis data yang melewati antarmuka jaringan Sistem Operasi secara *real-time*.</li>
+            <li><strong>Metasploit Framework:</strong> Platform *penetration testing* yang sangat populer yang berisi ribuan eksploit yang dapat digunakan untuk menguji kerentanan pada berbagai Sistem Operasi.</li>
+            <li><strong>Snort:</strong> Sistem pendeteksi intrusi jaringan (*Intrusion Detection System/IDS*) yang dapat menganalisis lalu lintas data dan mendeteksi upaya serangan terhadap Sistem Operasi.</li>
+        </ul>
+    </div>
+    
+    <div id="materi-kasus" class="materi-section">
+        <h2>🔍 Contoh Kasus Serangan Terkait Sistem Operasi</h2>
+        <p>Memahami kasus nyata serangan membantu mengilustrasikan pentingnya penerapan kontrol keamanan yang ketat.</p>
+        <ul>
+            <li><strong>WannaCry Ransomware (2017):</strong> Serangan *ransomware* global yang mengeksploitasi kerentanan pada implementasi protokol **SMB (Server Message Block)** pada Sistem Operasi Windows yang belum diperbarui. Kasus ini menunjukkan betapa pentingnya *patching* dan pembaruan rutin.</li>
+            <li><strong>Pemanfaatan Kerentanan Zero-Day Kernel Linux:</strong> Kerentanan pada *kernel* sering dimanfaatkan untuk melakukan serangan **Local Privilege Escalation (LPE)**. Penyerang yang sudah memiliki akses terbatas dapat mengeksploitasi cacat *kernel* untuk mendapatkan akses *root* penuh.</li>
+            <li><strong>Serangan *Denial of Service* (DoS) pada Windows Server:</strong> Penyerang membanjiri *server* dengan permintaan palsu, sering kali mengeksploitasi pengaturan *service* atau *resource handling* yang lemah pada Sistem Operasi *server*, menyebabkan layanan tidak dapat diakses oleh pengguna yang sah.</li>
+        </ul>
+    </div>
+
+    <div id="materi-linux" class="materi-section">
+        <h2>🐧 Keamanan Sistem Operasi Linux</h2>
+        <p>Linux dikenal aman karena model keamanannya yang berbasis pada izin file dan pengembangan sumber terbuka yang memungkinkan audit publik yang ketat.</p>
+        <ul>
+            <li><strong>Izin File yang Ketat (rwx):</strong> Mengontrol siapa yang dapat membaca (read), menulis (write), atau mengeksekusi (execute) file dan direktori.</li>
+            <li><strong>Penggunaan Sudo dan Pengguna Non-Root:</strong> Administrasi sistem hampir selalu dilakukan melalui perintah <code>sudo</code>, meminimalkan risiko kerusakan dari kesalahan pengguna.</li>
+            <li><strong>SELinux/AppArmor:</strong> Modul keamanan yang memberikan kontrol akses wajib (MAC), membatasi program pada sumber daya yang dapat mereka akses.</li>
+        </ul>
+    </div>
+
+    <div id="materi-windows" class="materi-section">
+        <h2>🪟 Keamanan Sistem Operasi Windows</h2>
+        <p>Keamanan Windows telah berkembang pesat dengan fokus pada *user interface* dan integrasi dengan lingkungan bisnis (Active Directory).</p>
+        <ul>
+            <li><strong>User Account Control (UAC):</strong> Mekanisme yang membatasi hak istimewa aplikasi sampai pengguna secara eksplisit memberikan izin.</li>
+            <li><strong>Windows Defender dan Firewall:</strong> Solusi keamanan terintegrasi yang menyediakan perlindungan *real-time* dari *malware*.</li>
+            <li><strong>BitLocker:</strong> Fitur enkripsi disk penuh yang melindungi data pada *drive*, bahkan jika perangkat keras dicuri.</li>
+        </ul>
+    </div>
+
+    <script>
+        function tampilkanMateri(idMateri) {
+            const semuaMateri = document.querySelectorAll('.materi-section');
+            
+            semuaMateri.forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            const materiYangDipilih = document.getElementById(`materi-${idMateri}`);
+            if (materiYangDipilih) {
+                materiYangDipilih.style.display = 'block';
+                materiYangDipilih.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+    </script>
+</body>
+</html>

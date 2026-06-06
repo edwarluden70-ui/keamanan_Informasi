@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 5: Studi Jurnal Ancaman Keamanan Informasi 📑</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        /* --- Cyber Theme Framework --- */
+        :root {
+            --primary-cyan: #00f2ff;
+            --deep-bg: #0a192f;
+            --card-bg: rgba(17, 34, 64, 0.9);
+            --text-main: #ccd6f6;
+            --neon-border: rgba(0, 242, 255, 0.3);
+            --error-neon: #ff4d4d;
+            --success-neon: #4caf50;
+            --warning-neon: #f1c40f;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #112240 0%, #0a192f 100%);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Dot Matrix Background Effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: rgba(2, 12, 27, 0.9);
+            border-bottom: 1px solid var(--neon-border);
+            padding: 40px 0 25px 0;
+            text-align: center;
+            position: relative;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        header h1 { 
+            margin: 0; 
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em; 
+            color: var(--primary-cyan);
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.6);
+        }
+
+        header p { 
+            margin: 5px 0 0; 
+            color: #8892b0; 
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 3px;
+            font-size: 0.9em;
+        }
+
+        .dashboard-button {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            background-color: transparent;
+            color: var(--primary-cyan);
+            padding: 8px 18px;
+            border-radius: 25px;
+            border: 1px solid var(--primary-cyan);
+            display: inline-flex;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8em;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .dashboard-button:hover { 
+            background-color: var(--primary-cyan); 
+            color: var(--deep-bg);
+            box-shadow: 0 0 20px var(--primary-cyan);
+            transform: translateX(-50%) scale(1.05); 
+        }
+
+        /* --- Password Gate --- */
+        #password-gate {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 15px;
+            border: 1px solid var(--neon-border);
+            text-align: center;
+            margin-top: 50px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 40px rgba(0,0,0,0.4);
+        }
+
+        #password-gate h2 { 
+            font-family: 'Orbitron', sans-serif;
+            color: var(--error-neon); 
+            margin-bottom: 20px; 
+        }
+
+        #password-gate input { 
+            background: var(--deep-bg);
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid var(--neon-border);
+            border-radius: 6px;
+            font-size: 1.1em;
+            text-align: center;
+            width: 250px;
+            color: white;
+            outline: none;
+        }
+
+        #password-gate button {
+            background: transparent;
+            color: var(--primary-cyan);
+            border: 1px solid var(--primary-cyan);
+            padding: 12px 35px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        #password-gate button:hover { 
+            background: var(--primary-cyan); 
+            color: var(--deep-bg);
+            box-shadow: 0 0 20px var(--primary-cyan);
+        }
+
+        #password-message { margin-top: 15px; font-family: 'Orbitron', sans-serif; font-size: 0.8em; }
+
+        /* --- Task Content --- */
+        #task-content {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid var(--neon-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .data-form {
+            background-color: rgba(10, 25, 47, 0.7);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid var(--neon-border);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 30px;
+        }
+
+        .form-group label { 
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8em;
+            margin-bottom: 8px; 
+            color: var(--primary-cyan); 
+        }
+
+        .form-group input { 
+            background: var(--deep-bg);
+            color: white;
+            padding: 10px; 
+            border: 1px solid var(--neon-border); 
+            border-radius: 4px; 
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Journal Section Style */
+        .jurnal-item { 
+            margin-top: 25px; 
+            padding: 25px; 
+            border-left: 4px solid var(--warning-neon); 
+            background-color: rgba(2, 12, 27, 0.5); 
+            border-radius: 5px; 
+            margin-bottom: 20px;
+        }
+
+        .jurnal-item h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--warning-neon);
+            margin-top: 0;
+            font-size: 1.1em;
+            border-bottom: 1px solid rgba(241, 196, 15, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .field-group {
+            margin-bottom: 15px;
+        }
+
+        .field-group label {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75em;
+            color: var(--primary-cyan);
+            margin-bottom: 5px;
+        }
+
+        .field-group textarea, .field-group input { 
+            background: var(--deep-bg);
+            color: var(--text-main);
+            width: 100%; 
+            box-sizing: border-box; 
+            border: 1px solid var(--neon-border);
+            padding: 12px;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .field-group textarea { min-height: 80px; resize: vertical; }
+
+        /* Action Buttons */
+        .action-buttons { margin-top: 40px; display: flex; justify-content: center; gap: 20px; }
+        
+        .btn { 
+            padding: 15px 30px; 
+            border-radius: 35px; 
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+            text-decoration: none; 
+            display: inline-flex; 
+            align-items: center; 
+            border: none;
+        }
+
+        .btn-download { 
+            background-color: transparent; 
+            color: var(--success-neon); 
+            border: 1px solid var(--success-neon);
+        }
+
+        .btn-download:hover { 
+            background-color: var(--success-neon); 
+            color: white;
+            box-shadow: 0 0 20px var(--success-neon);
+        }
+
+        .btn-submit { 
+            background-color: transparent; 
+            color: var(--warning-neon); 
+            border: 1px solid var(--warning-neon); 
+        }
+
+        .btn-submit:hover { 
+            background-color: var(--warning-neon); 
+            color: var(--deep-bg);
+            box-shadow: 0 0 20px var(--warning-neon);
+        }
+
+        @media (max-width: 600px) {
+            .data-form { grid-template-columns: 1fr; }
+            .action-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index_keamanan_informasi.html" class="dashboard-button" title="Kembali ke Halaman Utama">
+            <i class="fas fa-arrow-circle-left"></i> Kembali ke Web Utama
+        </a>
+        <div style="height: 20px;"></div>
+        <h1>TUGAS 5</h1>
+        <p>Studi Jurnal Ancaman Keamanan Informasi</p>
+    </header>
+
+    <div class="container">
+
+        <div id="password-gate">
+            <h2><i class="fas fa-lock"></i> Akses Tugas Terproteksi</h2>
+            <p style="color: #8892b0;">Masukkan kata sandi untuk mengerjakan Tugas 5 (Evaluasi Jurnal).</p>
+            <input type="password" id="passwordInput" placeholder="Masukkan Password">
+            <br>
+            <button onclick="checkPassword()">INITIALIZE ACCESS</button>
+            <p id="password-message"></p>
+        </div>
+
+        <div id="task-content" style="display:none;">
+            
+            <p style="color: #8892b0;">Lengkapi data diri dan lakukan analisis pada **5 Jurnal** terkait keamanan informasi.</p>
+
+            <div class="data-form">
+                <div class="form-group">
+                    <label for="nama">Nama Mahasiswa:</label>
+                    <input type="text" id="nama" placeholder="Nama lengkap Anda">
+                </div>
+                <div class="form-group">
+                    <label for="nim">NIM:</label>
+                    <input type="text" id="nim" placeholder="Contoh: 2022001001">
+                </div>
+                <div class="form-group">
+                    <label for="jurusan">Jurusan:</label>
+                    <input type="text" id="jurusan" placeholder="Contoh: Sistem Informasi">
+                </div>
+                <div class="form-group">
+                    <label for="tanggal">Tanggal:</label>
+                    <input type="date" id="tanggal">
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label for="dosen">Dosen Pengampu:</label>
+                    <input type="text" id="dosen" placeholder="Nama Dosen">
+                </div>
+            </div>
+            
+            <h2 style="color: var(--primary-cyan); border-bottom: 1px solid var(--neon-border); padding-bottom: 10px; font-size: 1.5em; font-family: 'Orbitron';">Analisis 5 Jurnal</h2>
+            
+            <form id="journal-form">
+                <div id="journal-container">
+                    </div>
+            </form>
+
+            <div class="action-buttons">
+                <button class="btn btn-download" onclick="generatePDF()">
+                    <i class="fas fa-file-pdf"></i> Unduh Laporan (PDF)
+                </button>
+
+                <a href="https://drive.google.com/drive/folders/1aGtzu-iZmDAcnxX-EdaKt7ljvrmYV0wQ?usp=sharing" class="btn btn-submit" target="_blank">
+                    <i class="fas fa-upload"></i> Kumpulkan Tugas
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const CORRECT_PASSWORD = "54321";
+        
+        // Generate 5 Journal Inputs
+        const container = document.getElementById('journal-container');
+        for(let i=1; i<=5; i++) {
+            container.innerHTML += `
+                <div class="jurnal-item">
+                    <h3><i class="fas fa-book"></i> JURNAL ${i}</h3>
+                    <div class="field-group">
+                        <label>Link Jurnal (URL)</label>
+                        <input type="text" class="j-link" placeholder="https://...">
+                    </div>
+                    <div class="field-group">
+                        <label>Judul Jurnal</label>
+                        <input type="text" class="j-judul" placeholder="Judul Lengkap">
+                    </div>
+                    <div class="field-group">
+                        <label>Ringkasan Isi & Temuan Utama</label>
+                        <textarea class="j-isi" placeholder="Apa temuan utama dari jurnal ini?"></textarea>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            const messageElement = document.getElementById('password-message');
+
+            if (input === CORRECT_PASSWORD) {
+                messageElement.textContent = "ACCESS GRANTED. LOADING JOURNAL FORM...";
+                messageElement.style.color = '#00f2ff';
+                setTimeout(() => {
+                    document.getElementById('password-gate').style.display = 'none';
+                    document.getElementById('task-content').style.display = 'block';
+                    document.getElementById('tanggal').valueAsDate = new Date();
+                    window.scrollTo(0, 0);
+                }, 1000);
+            } else {
+                messageElement.textContent = "ACCESS DENIED. INVALID CRYPTO-KEY.";
+                messageElement.style.color = '#ff4d4d';
+            }
+        }
+
+        const { jsPDF } = window.jspdf;
+        function generatePDF() {
+            const doc = new jsPDF();
+            const nama = document.getElementById('nama').value || "Mahasiswa";
+            const nim = document.getElementById('nim').value || "000";
+            
+            doc.setFontSize(16);
+            doc.text("LAPORAN EVALUASI JURNAL - TUGAS 5", 105, 20, {align: 'center'});
+            
+            doc.setFontSize(10);
+            doc.text(`Nama: ${nama}`, 20, 40);
+            doc.text(`NIM: ${nim}`, 20, 45);
+            doc.text(`Tanggal: ${document.getElementById('tanggal').value}`, 20, 50);
+            
+            doc.line(20, 55, 190, 55);
+            
+            let y = 65;
+            const items = document.querySelectorAll('.jurnal-item');
+            
+            items.forEach((item, index) => {
+                if (y > 250) { doc.addPage(); y = 20; }
+                doc.setFont(undefined, 'bold');
+                doc.text(`JURNAL ${index + 1}`, 20, y);
+                y += 7;
+                doc.setFont(undefined, 'normal');
+                
+                const judul = item.querySelector('.j-judul').value;
+                const link = item.querySelector('.j-link').value;
+                const isi = item.querySelector('.j-isi').value;
+
+                let splitJudul = doc.splitTextToSize(`Judul: ${judul}`, 170);
+                doc.text(splitJudul, 20, y);
+                y += (splitJudul.length * 5) + 2;
+
+                let splitIsi = doc.splitTextToSize(`Ringkasan: ${isi}`, 170);
+                doc.text(splitIsi, 20, y);
+                y += (splitIsi.length * 5) + 10;
+            });
+
+            doc.save(`Tugas5_Jurnal_${nim}.pdf`);
+            alert("PDF berhasil dibuat!");
+        }
+
+        document.getElementById('passwordInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkPassword();
+        });
+    </script>
+</body>
+</html>

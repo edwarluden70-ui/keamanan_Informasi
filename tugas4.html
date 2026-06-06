@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 4: Keamanan Cloud Computing ☁️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        /* --- Cyber Theme Framework --- */
+        :root {
+            --primary-cyan: #00f2ff;
+            --deep-bg: #0a192f;
+            --card-bg: rgba(17, 34, 64, 0.9);
+            --text-main: #ccd6f6;
+            --neon-border: rgba(0, 242, 255, 0.3);
+            --error-neon: #ff4d4d;
+            --success-neon: #4caf50;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #112240 0%, #0a192f 100%);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Dot Matrix Background Effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: rgba(2, 12, 27, 0.9);
+            border-bottom: 1px solid var(--neon-border);
+            padding: 40px 0 25px 0;
+            text-align: center;
+            position: relative;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        header h1 { 
+            margin: 0; 
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em; 
+            color: var(--primary-cyan);
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.6);
+        }
+
+        header p { 
+            margin: 5px 0 0; 
+            color: #8892b0; 
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 3px;
+            font-size: 0.9em;
+        }
+
+        .dashboard-button {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            background-color: transparent;
+            color: var(--primary-cyan);
+            padding: 8px 18px;
+            border-radius: 25px;
+            border: 1px solid var(--primary-cyan);
+            display: inline-flex;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8em;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .dashboard-button:hover { 
+            background-color: var(--primary-cyan); 
+            color: var(--deep-bg);
+            box-shadow: 0 0 20px var(--primary-cyan);
+            transform: translateX(-50%) scale(1.05); 
+        }
+
+        /* --- Password Gate --- */
+        #password-gate {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 15px;
+            border: 1px solid var(--neon-border);
+            text-align: center;
+            margin-top: 50px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 40px rgba(0,0,0,0.4);
+        }
+
+        #password-gate h2 { 
+            font-family: 'Orbitron', sans-serif;
+            color: var(--error-neon); 
+            margin-bottom: 20px; 
+        }
+
+        #password-gate input { 
+            background: var(--deep-bg);
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid var(--neon-border);
+            border-radius: 6px;
+            font-size: 1.1em;
+            text-align: center;
+            width: 250px;
+            color: white;
+            outline: none;
+        }
+
+        #password-gate button {
+            background: transparent;
+            color: var(--primary-cyan);
+            border: 1px solid var(--primary-cyan);
+            padding: 12px 35px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        #password-gate button:hover { 
+            background: var(--primary-cyan); 
+            color: var(--deep-bg);
+            box-shadow: 0 0 20px var(--primary-cyan);
+        }
+
+        #password-message { margin-top: 15px; font-family: 'Orbitron', sans-serif; font-size: 0.8em; }
+
+        /* --- Task Content --- */
+        #task-content {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid var(--neon-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .data-form {
+            background-color: rgba(10, 25, 47, 0.7);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid var(--neon-border);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 30px;
+        }
+
+        .form-group label { 
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8em;
+            margin-bottom: 8px; 
+            color: var(--primary-cyan); 
+        }
+
+        .form-group input { 
+            background: var(--deep-bg);
+            color: white;
+            padding: 10px; 
+            border: 1px solid var(--neon-border); 
+            border-radius: 4px; 
+        }
+
+        /* Question Style */
+        .question-item { 
+            margin-top: 25px; 
+            padding: 20px; 
+            border-left: 4px solid var(--primary-cyan); 
+            background-color: rgba(2, 12, 27, 0.5); 
+            border-radius: 5px; 
+        }
+
+        .question-item label { 
+            display: block;
+            font-weight: 600; 
+            margin-bottom: 15px; 
+            color: var(--text-main); 
+            line-height: 1.6;
+        }
+
+        .question-item textarea { 
+            background: var(--deep-bg);
+            color: var(--text-main);
+            min-height: 120px; 
+            width: 100%; 
+            box-sizing: border-box; 
+            resize: vertical; 
+            border: 1px solid var(--neon-border);
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Action Buttons */
+        .action-buttons { margin-top: 40px; display: flex; justify-content: center; gap: 20px; }
+        
+        .btn { 
+            padding: 15px 30px; 
+            border-radius: 35px; 
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+            text-decoration: none; 
+            display: inline-flex; 
+            align-items: center; 
+            border: none;
+        }
+
+        .btn-download { 
+            background-color: transparent; 
+            color: var(--success-neon); 
+            border: 1px solid var(--success-neon);
+        }
+
+        .btn-download:hover { 
+            background-color: var(--success-neon); 
+            color: white;
+            box-shadow: 0 0 20px var(--success-neon);
+        }
+
+        .btn-submit { 
+            background-color: transparent; 
+            color: #f1c40f; 
+            border: 1px solid #f1c40f; 
+        }
+
+        .btn-submit:hover { 
+            background-color: #f1c40f; 
+            color: var(--deep-bg);
+            box-shadow: 0 0 20px #f1c40f;
+        }
+
+        @media (max-width: 600px) {
+            .data-form { grid-template-columns: 1fr; }
+            .action-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index_keamanan_informasi.html" class="dashboard-button" title="Kembali ke Halaman Utama">
+            <i class="fas fa-arrow-circle-left"></i> Kembali ke Web Utama
+        </a>
+        <div style="height: 20px;"></div>
+        <h1>TUGAS 4</h1>
+        <p>Keamanan Cloud Computing</p>
+    </header>
+
+    <div class="container">
+
+        <div id="password-gate">
+            <h2><i class="fas fa-lock"></i> Akses Tugas Terproteksi</h2>
+            <p style="color: #8892b0;">Masukkan kata sandi untuk melihat dan mengerjakan Tugas 4.</p>
+            <input type="password" id="passwordInput" placeholder="Masukkan Password">
+            <br>
+            <button onclick="checkPassword()">INITIALIZE ACCESS</button>
+            <p id="password-message"></p>
+        </div>
+
+        <div id="task-content" style="display:none;">
+            
+            <p style="color: #8892b0;">Isi data diri Anda di bawah, kemudian jawablah **10 pertanyaan** tugas dengan lengkap.</p>
+
+            <div class="data-form" id="student-data-form">
+                <div class="form-group">
+                    <label for="nama">Nama Mahasiswa:</label>
+                    <input type="text" id="nama" name="nama" required placeholder="Nama lengkap Anda">
+                </div>
+                <div class="form-group">
+                    <label for="nim">NIM:</label>
+                    <input type="text" id="nim" name="nim" required placeholder="Contoh: 2022001001">
+                </div>
+                <div class="form-group">
+                    <label for="jurusan">Jurusan:</label>
+                    <input type="text" id="jurusan" name="jurusan" required placeholder="Contoh: Teknik Komputer">
+                </div>
+                <div class="form-group">
+                    <label for="tanggal">Tanggal Mengerjakan Tugas:</label>
+                    <input type="date" id="tanggal" name="tanggal" required>
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label for="dosen">Nama Dosen Pengampu:</label>
+                    <input type="text" id="dosen" name="dosen" required placeholder="Contoh: Dr. Ir. Budi Santoso, M.T.">
+                </div>
+            </div>
+            
+            <h2 style="color: var(--primary-cyan); border-bottom: 1px solid var(--neon-border); padding-bottom: 10px; font-size: 1.5em; font-family: 'Orbitron';">Pertanyaan Tugas (10 Soal)</h2>
+            
+            <form id="quiz-form">
+                <div class="question-item">
+                    <label for="q1">1. Jelaskan bagaimana peran Cloud Computing dalam keamanan informasi</label>
+                    <textarea id="q1" name="q1" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q2">2. Jelaskan tiga model layanan Cloud?</label>
+                    <textarea id="q2" name="q2" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q3">3. Apa yang dimaksud dengan keamanan Internet Of thinks (IOT)?.</label>
+                    <textarea id="q3" name="q3" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q4">4. Jelaskan apa yang dimaksud Keamanan Mobile Device & BYOD?</label>
+                    <textarea id="q4" name="q4" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q5">5. Mengapa **Data Encryption** sangat penting di Cloud? Jelaskan perbedaan implementasi enkripsi saat data *at rest* dan data *in transit*.</label>
+                    <textarea id="q5" name="q5" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+                
+                <div class="question-item">
+                    <label for="q6">Jelaskan apa yang dimaksud Blockchain Security & Smart Contract Vulnerability?</label>
+                    <textarea id="q6" name="q6" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q7">7. Jelaskan pentingnya **Identity and Access Management (IAM)** dalam lingkungan Cloud, terutama terkait konsep **Least Privilege**.</label>
+                    <textarea id="q7" name="q7" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q8">8. Jelaskan salah satu penggunaan perangkat Internet Of Thinks (IOT) yang anda gunakan beserta ancaman kerentanan perangkat tersebut sesuai dengan materi pada halaman web?</label>
+                    <textarea id="q8" name="q8" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q9">9. Jelaskan empat contoh layanan icloud?</label>
+                    <textarea id="q9" name="q9" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label for="q10">10. Jelaskan mengapa Mengapa Keamanan Cloud Penting?</label>
+                    <textarea id="q10" name="q10" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+            </form>
+
+            <div class="action-buttons">
+                <button class="btn btn-download" onclick="generatePDF()">
+                    <i class="fas fa-file-pdf"></i> Unduh Jawaban (PDF)
+                </button>
+
+                <a href="https://drive.google.com/drive/folders/1l6RhzmpomTQOrbNxW7AF3pZsX64WZMcf?usp=sharing" class="btn btn-submit" target="_blank">
+                    <i class="fas fa-upload"></i> Ke Link Pengumpulan Tugas
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const CORRECT_PASSWORD = "56789";
+        
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            const messageElement = document.getElementById('password-message');
+
+            if (input === CORRECT_PASSWORD) {
+                messageElement.textContent = "ACCESS GRANTED. DECRYPTING TASK...";
+                messageElement.style.color = '#00f2ff';
+                setTimeout(() => {
+                    document.getElementById('password-gate').style.display = 'none';
+                    document.getElementById('task-content').style.display = 'block';
+                    document.getElementById('tanggal').valueAsDate = new Date();
+                    window.scrollTo(0, 0);
+                }, 1000);
+            } else {
+                messageElement.textContent = "ACCESS DENIED. INVALID CRYPTO-KEY.";
+                messageElement.style.color = '#ff4d4d';
+            }
+        }
+        
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+
+        const { jsPDF } = window.jspdf;
+        async function generatePDF() {
+            const data = {
+                nama: document.getElementById('nama').value || "Belum diisi",
+                nim: document.getElementById('nim').value || "Belum diisi",
+                jurusan: document.getElementById('jurusan').value || "Belum diisi",
+                tanggal: document.getElementById('tanggal').value || "Belum diisi",
+                dosen: document.getElementById('dosen').value || "Belum diisi",
+            };
+
+            const questions = document.getElementById('quiz-form').querySelectorAll('.question-item');
+            
+            const doc = new jsPDF();
+            let yPos = 20;
+            const margin = 15;
+            const pageWidth = doc.internal.pageSize.width;
+
+            doc.setFontSize(18);
+            doc.setTextColor(44, 62, 80); 
+            doc.text("TUGAS 4: Keamanan Cloud Computing", pageWidth / 2, yPos, { align: 'center' });
+            yPos += 10;
+            doc.line(margin, yPos, pageWidth - margin, yPos);
+            yPos += 10;
+
+            doc.setFontSize(12);
+            doc.text("DATA MAHASISWA:", margin, yPos);
+            yPos += 7;
+            doc.setFontSize(10);
+            
+            const studentInfo = [
+                `Nama Mahasiswa: ${data.nama}`,
+                `NIM: ${data.nim}`,
+                `Jurusan: ${data.jurusan}`,
+                `Dosen Pengampu: ${data.dosen}`,
+                `Tanggal Mengerjakan: ${new Date(data.tanggal).toLocaleDateString('id-ID')}`,
+            ];
+
+            studentInfo.forEach(line => {
+                doc.text(line, margin + 5, yPos);
+                yPos += 5;
+            });
+            yPos += 5;
+            doc.line(margin, yPos, pageWidth - margin, yPos);
+            yPos += 10;
+
+            doc.setFontSize(12);
+            doc.text("JAWABAN TUGAS:", margin, yPos);
+            yPos += 7;
+            doc.setFontSize(11);
+
+            for (let i = 0; i < questions.length; i++) {
+                const qItem = questions[i];
+                const label = qItem.querySelector('label').innerText;
+                const answer = qItem.querySelector('textarea').value || "Tidak ada jawaban yang diisi.";
+                
+                doc.setFont(undefined, 'bold');
+                let qText = `${label}`;
+                let qLines = doc.splitTextToSize(qText, pageWidth - (2 * margin));
+                
+                if (yPos + qLines.length * 4.5 + 5 > doc.internal.pageSize.height - 20) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+                doc.text(qLines, margin, yPos);
+                yPos += qLines.length * 4.5; 
+                yPos += 2;
+                
+                doc.setFont(undefined, 'normal');
+                let aText = `Jawaban: ${answer}`;
+                let aLines = doc.splitTextToSize(aText, pageWidth - (2 * margin) - 5); 
+                
+                if (yPos + aLines.length * 4.5 + 5 > doc.internal.pageSize.height - 20) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+                
+                doc.text(aLines, margin + 5, yPos);
+                yPos += aLines.length * 4.5;
+                yPos += 6; 
+            }
+
+            doc.save(`Tugas4_Keamanan_Cloud_${data.nim}.pdf`);
+            alert("File PDF Ringkasan Tugas 4 berhasil diunduh!");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Praktikum Keamanan Informasi - Cisco</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Cyber Dashboard Theme --- */
+        :root {
+            --primary-cyan: #00f2ff;
+            --deep-bg: #0a192f;
+            --card-bg: rgba(17, 34, 64, 0.9);
+            --text-main: #ccd6f6;
+            --neon-border: rgba(0, 242, 255, 0.3);
+            --primary-color: #007bff; /* Biru Cisco */
+            --secondary-color: #f8f9fa; /* Abu-abu terang */
+            --text-color: #333;
+            --background-color: #fff;
+            --danger-color: #dc3545; /* Merah */
+            --success-color: #28a745; /* Hijau */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #112240 0%, #0a192f 100%);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Dot Matrix Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin-top: 20px;
+            margin-bottom: 40px;
+            background-color: var(--card-bg);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.1);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid var(--neon-border);
+            backdrop-filter: blur(10px);
+        }
+
+        header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--primary-cyan);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-cyan);
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+
+        /* Tombol Aksi Utama */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            text-align: center;
+            flex-grow: 1;
+            max-width: 200px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8em;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background-color: transparent;
+            border-color: var(--primary-cyan);
+            color: var(--primary-cyan);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-cyan);
+            color: var(--deep-bg);
+            box-shadow: 0 0 20px var(--primary-cyan);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: rgba(108, 117, 125, 0.2);
+            border: 1px solid #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #6c757d;
+            transform: translateY(-2px);
+        }
+
+        /* Tabs/Navigasi Konten */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--neon-border);
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .tab-button {
+            padding: 15px 25px;
+            cursor: pointer;
+            background-color: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-size: 14px;
+            font-weight: 600;
+            color: #8892b0;
+            transition: all 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            white-space: nowrap;
+        }
+
+        .tab-button.active {
+            border-bottom-color: var(--primary-cyan);
+            color: var(--primary-cyan);
+            background-color: rgba(0, 242, 255, 0.05);
+            text-shadow: 0 0 5px var(--primary-cyan);
+        }
+
+        .tab-button:hover:not(.active) {
+            color: var(--primary-cyan);
+        }
+
+        /* Konten Modul */
+        .content {
+            padding: 20px;
+            border: 1px solid var(--neon-border);
+            border-radius: 8px;
+            background-color: rgba(10, 25, 47, 0.5);
+            min-height: 300px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Styling Konten Detail */
+        .content h3 {
+            color: var(--primary-cyan);
+            margin-top: 0;
+            border-left: 4px solid var(--success-color);
+            padding-left: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em;
+        }
+
+        .content h4 {
+            color: var(--primary-cyan);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .content ul {
+            list-style-type: '👉 ';
+            padding-left: 20px;
+            line-height: 1.7;
+        }
+
+        .content ol {
+            padding-left: 25px;
+            line-height: 1.7;
+        }
+
+        pre {
+            background: #011627;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid var(--primary-cyan);
+            color: #d6deeb;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+        }
+
+        /* Overlay Kunci/Lock Screen */
+        .lock-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 25, 47, 0.98);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            text-align: center;
+        }
+
+        .lock-box {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 30px var(--neon-border);
+            max-width: 400px;
+            width: 90%;
+            border: 1px solid var(--primary-cyan);
+        }
+
+        .lock-box h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--danger-color);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(220, 53, 69, 0.3);
+        }
+
+        #password-input {
+            padding: 12px;
+            margin: 10px 0 20px 0;
+            border: 1px solid var(--neon-border);
+            background: var(--deep-bg);
+            border-radius: 5px;
+            width: 80%;
+            font-size: 16px;
+            text-align: center;
+            letter-spacing: 5px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--primary-cyan);
+            outline: none;
+        }
+
+        #password-input:focus {
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 10px var(--primary-cyan);
+        }
+
+        .btn-unlock {
+            background-color: transparent;
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-unlock:hover {
+            background-color: var(--success-color);
+            color: white;
+            box-shadow: 0 0 20px var(--success-color);
+        }
+
+        #message {
+            color: var(--danger-color);
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* Tombol Kembali yang selalu terlihat */
+        .always-visible-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index_keamanan_informasi.html" class="btn btn-secondary always-visible-button">
+        🏠 Kembali ke Dashboard
+    </a>
+
+    <div class="lock-overlay" id="lock-overlay">
+        <div class="lock-box">
+            <h2>🔒 Modul Terkunci</h2>
+            <p>Silakan masukkan **Password** untuk mengakses konten modul:</p>
+            <input type="password" id="password-input" placeholder="•••••">
+            <button class="btn btn-unlock" onclick="unlockContent()">Buka Kunci</button>
+            <p id="message"></p>
+            <p style="margin-top: 20px; font-size: 0.8em; color: #6c757d;">(Masukan Password)</p>
+        </div>
+    </div>
+
+    <div class="container" id="module-content" style="display: none;">
+        <header>
+            <h1>Modul 3. Implementasi Keamanan Jaringan</h1>
+            <p>Menggunakan Perangkat dan Simulasi Cisco 1 </p>
+        </header>
+
+        <div class="action-buttons">
+            <a href="https://www.youtube.com/watch?v=OqTeQUwO-ag" target="_blank" class="btn btn-primary">
+                ▶️ Kunjungi YouTube
+            </a>
+            <a href="https://link-panduan-penulisan-modul-anda.com" target="_blank" class="btn btn-primary">
+                📝 Panduan Penulisan
+            </a>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab('tujuan')">Tujuan Pembelajaran</button>
+            <button class="tab-button" onclick="openTab('praktikum')">Materi & Langkah-kerja</button>
+            <button class="tab-button" onclick="openTab('laporan')">Pembuatan Laporan</button>
+        </div>
+
+        <div class="content">
+            <div id="tujuan" class="content-section active">
+                <h3>🎯 Tujuan Pembelajaran</h3>
+                <p>Setelah menyelesaikan praktikum ini, mahasiswa/peserta diharapkan mampu:</p>
+                <ul>
+                    <li>Memahami konsep dasar **Keamanan Jaringan (Network Security)**.</li>
+                    <li>Mengonfigurasi perangkat atau aplikasi Cisco untuk meningkatkan keamanan jaringan.</li>
+                    <li>Melakukan pengujian dan verifikasi bahwa konfigurasi keamanan</li>
+                    <li>Menganalisis komunikasi jaringan dan mendeteksi potensi ancaman atau kelemahan keamanan..</li>
+                </ul>
+                <p>Materi ini fokus pada penguatan pertahanan lapis pertama pada infrastruktur jaringan.</p>
+            </div>
+
+            <div id="praktikum" class="content-section">
+                <h3>⚙️ Materi Praktikum dan Langkah Kerja</h3>
+                <p>Berikut rangkaian kegiatan praktikum.</p>
+                
+                <h4>Langkah-kerja Praktikum:</h4>
+                <ol>
+                    <li>Pastikan perangkat Cisco atau simulasi telah terhubung dan berfungsi:  <br> 
+                    - Hubungkan router/switch Cisco ke PC klien. <br> 
+                    - Atur alamat IP dasar untuk router, switch, dan PC..</li>
+                    <li>Topologi: Bangun topologi jaringan minimal 2 router Cisco dan 2 host (PC/Laptop).</li>
+                    <li>Konfigurasi Dasar:Berikan alamat IP dan routing dasar pada semua perangkat.</li>
+                    <li>Verifikasi Koneksi: Pastikan semua host dapat melakukan ping ke host lain sebelum ACL diterapkan.</li>
+                    <li>Pembuatan Extended ACL:
+                        <pre>Buat ACL standard dan/atau extended sesuai kebutuhan.</pre>
+                        <pre> CONTOH : Router(config)# ip access-list extended BLOKIR_TELNET_HTTP</pre>
+                        <pre>Router(config-ext-nacl)# deny tcp 192.168.1.0 0.0.0.255 host 10.10.10.1 eq 23</pre>
+                        <pre>Router(config-ext-nacl)# deny tcp 192.168.1.0 0.0.0.255 host 10.10.10.1 eq 80</pre>
+                        <pre>Router(config-ext-nacl)# permit ip any any</pre>
+                    </li>
+                    <li>**Penerapan ACL:** Terapkan ACL pada *interface* yang tepat (biasanya *interface* yang paling dekat dengan *destination*).
+                        <pre>Router(config)# interface GigabitEthernet0/1</pre>
+                        <pre>Router(config-if)# ip access-group BLOKIR_TELNET_HTTP in</pre>
+                    </li>
+                    <li>Pengujian: Uji koneksi **Telnet** dan **HTTP** dari *subnet* 192.168.1.0. Pastikan *ping* (*ICMP*) tetap berfungsi.catat hasilnya dan bandingkan dengan ekspektasi.</li>
+                </ol>
+            </div>
+
+            <div id="laporan" class="content-section">
+                <h3>📝 Panduan Pembuatan Laporan</h3>
+                <p>Laporan praktikum harus disusun sesuai panduan penulisan modul (tombol di atas) dan mencakup komponen berikut:</p>
+                <ul>
+                    <li>Judul Laporan: Nama Praktikum & Topik.</li>
+                    <li>Tujuan: Tulis ulang Tujuan Pembelajaran (sesuai yang dicapai).</li>
+                    <li>Alat & Bahan.</li>
+                    <li>Langkah Kerja: Dokumentasi (screenshot/gambar) dari setiap langkah yang dilakukan (termasuk *command* dan hasilnya).</li>
+                    <li>**Analisis & Pembahasan:**
+                        <p>Jelaskan mengapa konfigurasi ACL berhasil memblokir *Telnet* namun tidak memblokir *ping*. Sertakan hasil *show running-config* dan *show access-lists*.</p>
+                    </li>
+                    <li>**Kesimpulan:** Ringkasan temuan dan pengetahuan yang didapat.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CORRECT_PASSWORD = "23456";
+        const lockOverlay = document.getElementById('lock-overlay');
+        const moduleContent = document.getElementById('module-content');
+        const passwordInput = document.getElementById('password-input');
+        const message = document.getElementById('message');
+        
+        function unlockContent() {
+            const enteredPassword = passwordInput.value;
+            if (enteredPassword === CORRECT_PASSWORD) {
+                lockOverlay.style.display = 'none'; 
+                moduleContent.style.display = 'block'; 
+                document.body.style.overflow = 'auto'; 
+            } else {
+                message.textContent = "❌ Password Salah! Silakan coba lagi.";
+                passwordInput.value = ''; 
+                passwordInput.focus();
+            }
+        }
+
+        // Event listener for Enter key
+        passwordInput.addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                unlockContent();
+            }
+        });
+
+        function openTab(tabName) {
+            const contentSections = document.querySelectorAll('.content-section');
+            contentSections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        window.onload = function() {
+            lockOverlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; 
+            passwordInput.focus();
+        };
+    </script>
+</body>
+</html>

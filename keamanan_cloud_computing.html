@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keamanan Teknologi Terkini 🔒</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- Cyber Dashboard Theme --- */
+        :root {
+            --primary-cyan: #00f2ff;
+            --deep-bg: #0a192f;
+            --card-bg: rgba(17, 34, 64, 0.9);
+            --text-main: #ccd6f6;
+            --neon-border: rgba(0, 242, 255, 0.3);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+            overflow-x: hidden;
+            background: radial-gradient(circle at center, #112240 0%, #0a192f 100%);
+            min-height: 100vh;
+        }
+
+        /* Dot Matrix Background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        /* Header / Hero Effect */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 40px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--neon-border);
+            position: relative;
+        }
+
+        .hero h1 { 
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8em; 
+            color: var(--primary-cyan);
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+        }
+        
+        .hero p { font-size: 1.2em; color: #8892b0; }
+
+        /* Dashboard Button */
+        .dashboard-button {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: transparent;
+            color: var(--primary-cyan);
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: inline-flex;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9em;
+            border: 1px solid var(--primary-cyan);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .dashboard-button:hover {
+            background: var(--primary-cyan);
+            color: var(--deep-bg);
+            box-shadow: 0 0 15px var(--primary-cyan);
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        /* Grid Layout */
+        .materi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .materi-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--neon-border);
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Border colors */
+        .cloud-security { border-top: 5px solid #ff9900; } 
+        .iot-security { border-top: 5px solid #3cb371; }
+        .mobile-security { border-top: 5px solid #1e90ff; } 
+        .blockchain-security { border-top: 5px solid #ffd700; }
+        .ai-security { border-top: 5px solid #9370db; }
+
+        .materi-box:hover, .materi-box.active {
+            transform: translateY(-10px);
+            background: rgba(17, 34, 64, 1);
+            box-shadow: 0 10px 30px rgba(0, 242, 255, 0.2);
+            border-color: var(--primary-cyan);
+        }
+
+        .materi-box i { font-size: 3em; margin-bottom: 15px; display: block; filter: drop-shadow(0 0 5px currentColor); }
+        .materi-box h2 { font-family: 'Orbitron', sans-serif; font-size: 1.4em; color: #fff; }
+
+        .summary { font-style: italic; color: var(--primary-cyan); font-size: 0.9em; letter-spacing: 1px; }
+        
+        /* Detail Content */
+        .detail-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            color: #a8b2d1;
+            text-align: left;
+        }
+
+        .detail-content hr { border: 0; border-top: 1px solid var(--neon-border); margin: 15px 0; }
+        .detail-content p { line-height: 1.7; text-align: justify; }
+        .detail-content b { color: var(--primary-cyan); }
+
+        /* Floating Icon */
+        .semangat-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--card-bg);
+            color: var(--primary-cyan);
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: 1px solid var(--primary-cyan);
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+            display: flex;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8em;
+        }
+
+        .semangat-icon i { margin-right: 10px; animation: glow 1.5s infinite alternate; }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 2px var(--primary-cyan); opacity: 0.6; }
+            to { text-shadow: 0 0 10px var(--primary-cyan); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .dashboard-button { font-size: 0.8em; top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="hero">
+            <a href="index_keamanan_informasi.html" class="dashboard-button" title="Kembali ke Halaman Utama">
+                <i class="fas fa-arrow-circle-left"></i> Kembali ke Web Utama
+            </a>
+            
+            <h1>Jelajahi Keamanan Siber Masa Kini 🛡️</h1>
+            <p>Memahami Lapisan Pelindung Teknologi Terbaru di Era Digital.</p>
+        </header>
+
+        <section class="materi-grid">
+            
+            <div class="materi-box cloud-security" onclick="toggleDetail('cloud')">
+                <i class="fas fa-cloud"></i>
+                <h2>Keamanan Cloud Computing</h2>
+                <p class="summary">**Klik untuk Detail.**</p>
+                <div class="detail-content" id="detail-cloud">
+                    <hr>
+                    <p> Cloud Computing adalah model komputasi yang menyediakan sumber daya TI melalui internet secara fleksibel dan sesuai kebutuhan (on-demand). Fokus utama adalah pada Shared Responsibility Model antara penyedia dan pengguna. Area penting meliputi **IAM (Identity and Access Management)**, konfigurasi yang aman, dan **enkripsi data** saat transit dan saat disimpan.
+                     <div style="height: 10px;"></div>
+                    <b> Contoh layanan cloud: </b> 
+                    -Google Cloud <br>
+                    -Amazon Web Services (AWS) <br>
+                    -Microsoft Azure <br>
+                    -IBM Cloud
+                     <div style="height: 10px;"></div>
+                    <h4> Mengapa Keamanan Cloud Penting? Karena data dan sistem berada di server pihak ketiga, maka: </h4>
+                    - Risiko kebocoran data meningkat <br>
+                    - Ancaman serangan siber bertambah <br>
+                    - Privasi pengguna menjadi kritikal <br>
+                    - Kepatuhan hukum harus dipastikan (misalnya GDPR, ISO 27001)
+                    </p>
+                </div>
+            </div>
+
+            <div class="materi-box iot-security" onclick="toggleDetail('iot')">
+                <i class="fas fa-network-wired"></i>
+                <h2>Keamanan Internet of Things (IoT)</h2>
+                <p class="summary">**Klik untuk Detail.**</p>
+                <div class="detail-content" id="detail-iot">
+                    <hr>
+                    <p>Keamanan IoT lebih rentan dibandingkan sistem tradisional karena karakteristik perangkatnya: kecil, terbatas, murah, dan sering tidak memiliki fitur keamanan yang kuat. <br>
+                       <b> Ancaman Keamanan pada IoT: </b> <br>
+                    Berikut jenis ancaman yang paling sering terjadi: <br>
+                    1. Perangkat Diambil Alih (Device Hijacking) <br>
+                    Penyerang mengontrol perangkat seperti CCTV, smart lock, atau router IoT. <br>
+                    2. Serangan DDoS melalui Botnet <br>
+                    Contoh terkenal: <br>
+                    Mirai Botnet yang menginfeksi ratusan ribu perangkat IoT untuk menyerang website besar. <br>
+                    3. Man-in-the-Middle (MitM) <br>
+                    Data yang dikirim dari sensor ke server disadap dan dimodifikasi. <br>
+                    4. Serangan Firmware <br>
+                    Penyerang menyisipkan firmware palsu untuk mengontrol perangkat. <br>
+                    5. Penyalahgunaan Data Pribadi <br>
+                    Contoh: Smartwatch yang mengirim data kesehatan ke server tanpa izin. <br>
+                    6. Serangan Fisik <br>
+                    Perangkat IoT sering ditempatkan di area terbuka sehingga dapat dicopot, dibongkar, atau dirusak. <br>
+                    7. Weak API / Interface <br>
+                    API yang lemah memungkinkan peretas masuk dan mengeksekusi perintah berbahaya. <br>
+                    </p>
+                </div>
+            </div>
+
+            <div class="materi-box mobile-security" onclick="toggleDetail('mobile')">
+                <i class="fas fa-mobile-alt"></i>
+                <h2>Keamanan Mobile Device & BYOD Concept</h2>
+                <p class="summary">**Klik untuk Detail.**</p>
+                <div class="detail-content" id="detail-mobile">
+                    <hr>
+                    <p>BYOD adalah kebijakan yang mengizinkan karyawan menggunakan perangkat pribadi untuk mengakses sumber daya perusahaan seperti email kantor, aplikasi internal, dan dokumen kerja. 
+                        <br>
+                        <b> Keuntungan BYOD: </b> <br>
+                        - Produktivitas meningkat <br>
+                        - Biaya perangkat bagi perusahaan lebih rendah <br>
+                        - Karyawan lebih nyaman memakai perangkat sendiri <br>
+                        - Fleksibilitas kerja tinggi <br>
+                        <b>Risiko Keamanan BYOD: </b><br>
+                        - Perangkat tidak standar (beragam versi OS, aplikasi, keamanan) <br>
+                        - Data perusahaan bercampur dengan data pribadi <br>
+                        - Ketergantungan pada perilaku pengguna <br>
+                        - Risiko kehilangan perangkat pribadi <br>
+                        - Koneksi ke jaringan perusahaan dari perangkat yang tidak aman <br>
+                    </p>
+                </div>
+            </div>
+
+            <div class="materi-box blockchain-security" onclick="toggleDetail('blockchain')">
+                <i class="fab fa-bitcoin"></i>
+                <h2>Blockchain Security & Smart Contract Vulnerability</h2>
+                <p class="summary">**Klik untuk Detail.**</p>
+                <div class="detail-content" id="detail-blockchain">
+                    <hr>
+                    <p>Blochain Securuty adalah mekanisme, protokol, dan praktik untuk melindungi jaringan blockchain dari berbagai serangan yang dapat merusak integritas data, mengganggu konsensus, atau mencuri aset digital. <br>
+                    <b> Blockchain terkenal aman karena: </b> <br>
+                        Struktur data terdistribusi <br>
+                        Mekanisme konsensus <br>
+                        Kriptografi hash <br>
+                        Transparansi dan immutability <br>
+                    </p>
+                </div>
+            </div>
+
+            <div class="materi-box ai-security" onclick="toggleDetail('ai')">
+                <i class="fas fa-robot"></i>
+                <h2>Artificial Intelligence (AI) dalam Keamanan Siber</h2>
+                <p class="summary">**Klik untuk Detail.**</p>
+                <div class="detail-content" id="detail-ai">
+                    <hr>
+                    <p>Artificial Intelligence (AI) dalam keamanan siber adalah penggunaan teknologi kecerdasan buatan—termasuk machine learning, deep learning, dan automation—untuk mendeteksi, mencegah, dan merespons ancaman siber secara lebih cepat dan efisien. <br>
+                        <b> Kelebihan </b> <br>
+                        Menganalisis pola serangan secara otomatis <br>
+                        Mengidentifikasi anomali yang sulit dideteksi manusia <br>
+                        Meningkatkan pertahanan keamanan jaringan dan aplikasi <br>
+                        Mengambil keputusan lebih cepat dalam kondisi darurat <br>
+                        <div style="height: 10px;"></div>
+                        <b> Contoh Penerapan AI dalam Keamanan Siber </b> <br>
+                1. Perbankan dan Finansial <br>
+                -Deteksi transaksi mencurigakan <br>
+                -Pencegahan fraud <br>
+                Sistem verifikasi identitas <br>
+                2. Jaringan Perusahaan <br>
+                -Deteksi dan blokir serangan DDoS <br>
+                -Pengawasan jaringan 24/7 <br>
+                3. Cloud Security <br>
+               -Monitoring aktivitas abnormal pengguna <br>
+                -Pencegahan akses ilegal <br>
+                4. E-commerce <br>
+                -Anti-bot protection <br>
+                -Deteksi pencurian akun (account takeover) <br>
+                    </p>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <div class="semangat-icon" title="Semangat Belajar!">
+        <i class="fas fa-lightbulb"></i>
+        <span>Semangat Belajar!</span>
+    </div>
+
+    <script>
+        window.onload = function() {
+            document.querySelector('.container').style.opacity = '1';
+        };
+
+        function toggleDetail(id) {
+            const detailElement = document.getElementById(`detail-${id}`);
+            const boxElement = detailElement.parentElement;
+
+            if (detailElement.style.maxHeight && detailElement.style.maxHeight !== "0px") {
+                detailElement.style.maxHeight = "0px";
+                boxElement.classList.remove('active');
+            } else {
+                document.querySelectorAll('.detail-content').forEach(content => {
+                    content.style.maxHeight = "0px";
+                    content.parentElement.classList.remove('active');
+                });
+                
+                detailElement.style.maxHeight = detailElement.scrollHeight + "px";
+                boxElement.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
